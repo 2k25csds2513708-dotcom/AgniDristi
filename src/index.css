@@ -1,0 +1,72 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+@layer base {
+  :root {
+    --color-base: #051424;        /* deep space/slate void */
+    --color-panel: #0c141d;       /* sidebar / header background */
+    --color-surface: #0f172a;     /* cards, tables, panels */
+    --color-border: #1e293b;      /* Slate-800 borders */
+    
+    --color-text-primary: #f8fafc;   /* High-Contrast White */
+    --color-text-secondary: #94a3b8; /* Slate-400 */
+    --color-accent: #06b6d4;         /* Cyan accent for interactive items */
+    
+    --color-severity-extreme: #ef4444;  /* Red */
+    --color-severity-high: #f97316;     /* Orange */
+    --color-severity-moderate: #eab308; /* Yellow */
+    --color-severity-low: #4FA3D1;      /* Cyan-Blue */
+    
+    --color-operational: #22c55e;       /* Green */
+  }
+
+  body {
+    background-color: var(--color-base);
+    color: var(--color-text-primary);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Scrollbar hidden by default */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom Typography classes */
+.font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-mono {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Staggered load animation for hazard rings */
+@keyframes ring-reveal {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-ring-reveal {
+  animation: ring-reveal 0.25s ease-out forwards;
+}

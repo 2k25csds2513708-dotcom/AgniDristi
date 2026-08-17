@@ -1,0 +1,45 @@
+{
+  "name": "agnidristi",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "tsx packages/calc-engine/calc-engine.test.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.8",
+    "@tanstack/react-query": "^5.28.4",
+    "@turf/turf": "^7.0.0",
+    "clsx": "^2.1.0",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^0.359.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hook-form": "^7.51.1",
+    "react-leaflet": "^4.2.1",
+    "react-router-dom": "^6.22.3",
+    "recharts": "^2.12.3",
+    "tailwind-merge": "^2.2.2",
+    "zod": "^3.22.4",
+    "zustand": "^4.5.2",
+    "@react-pdf/renderer": "^3.4.2"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.5.28",
+    "@types/node": "^20.11.24",
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.18",
+    "oxlint": "^1.75.0",
+    "postcss": "^8.4.35",
+    "tailwindcss": "^3.4.1",
+    "typescript": "~5.2.2",
+    "tsx": "^4.7.1",
+    "vite": "^5.1.4"
+  }
+}
