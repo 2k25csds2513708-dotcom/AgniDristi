@@ -30,7 +30,7 @@ export default function FacilityExplorerPage() {
     <div className="px-8 py-6 w-full flex flex-col gap-6">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="font-display text-2xl font-bold uppercase tracking-wider text-text-primary m-0">Refinery Facilities</h1>
+          <h1 className="font-display text-2xl font-bold uppercase tracking-wider text-text-primary m-0">Industrial Facilities</h1>
           <p className="text-text-secondary text-xs mt-1">Select an active facility deployment to monitor telemetry or run threat-zone calculations</p>
         </div>
       </div>

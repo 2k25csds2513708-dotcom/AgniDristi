@@ -2,8 +2,25 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "../components/layout/Sidebar";
 import { Topbar } from "../components/layout/Topbar";
 import { Cpu, Radio } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "../lib/supabase";
+import { useFacilityStore } from "../store/facilityStore";
+import { extractCenter } from "../lib/geoparse";
 
 export function DashboardLayout() {
+  const { activeFacilityId } = useFacilityStore();
+
+  const { data: facilities } = useQuery({
+    queryKey: ["facilities", "list"],
+    queryFn: async () => {
+      const { data } = await supabase.from("facilities").select("*");
+      return data || [];
+    },
+  });
+
+  const activeFacility = facilities?.find((f) => f.id === activeFacilityId) || facilities?.[0];
+  const [lat, lng] = extractCenter(activeFacility?.location, [26.8467, 80.9462]);
+
   return (
     <div className="min-h-screen bg-base text-text-primary flex">
       {/* Sidebar Navigation */}
@@ -32,8 +49,8 @@ export function DashboardLayout() {
             </div>
           </div>
           <div className="flex items-center gap-6 font-mono text-[10px] text-text-secondary">
-            <span>LAT: 26.8467 N</span>
-            <span>LON: 80.9462 E</span>
+            <span>LAT: {lat.toFixed(4)}° N</span>
+            <span>LON: {lng.toFixed(4)}° E</span>
             <div className="flex items-center gap-1.5 text-accent">
               <div className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
               <span>SYNC OK</span>

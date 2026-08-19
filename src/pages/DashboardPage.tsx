@@ -8,6 +8,7 @@ import { AlertTriangle, Factory, ShieldAlert, Zap, History, CloudSun, Wind, Ther
 import { BaseMap } from "../components/map/BaseMap";
 import { fetchFacilityGeoContext } from "../lib/geo";
 import { extractCenter } from "../lib/geoparse";
+import { useFacilityStore } from "../store/facilityStore";
 
 export default function DashboardPage() {
   const queryClient = useQueryClient();
@@ -103,31 +104,34 @@ export default function DashboardPage() {
 
   // Weather state
   const [weather, setWeather] = useState<{temp: number; windSpeed: number; windDir: number; desc: string} | null>(null);
+  const { activeFacilityId } = useFacilityStore();
 
-  // Fetch first facility's geo context for the map
-  const { data: firstFacility } = useQuery({
-    queryKey: ["facilities", "first"],
+  // Fetch facilities list
+  const { data: facilities } = useQuery({
+    queryKey: ["facilities", "list"],
     queryFn: async () => {
-      const { data } = await supabase.from("facilities").select("*").limit(1).single();
-      return data;
+      const { data } = await supabase.from("facilities").select("*");
+      return data || [];
     },
   });
+
+  const activeFacility = facilities?.find((f) => f.id === activeFacilityId) || facilities?.[0];
 
   const { data: geoContext } = useQuery({
-    queryKey: ["facility-geo", firstFacility?.id],
+    queryKey: ["facility-geo", activeFacility?.id],
     queryFn: async () => {
-      if (!firstFacility?.id) return null;
-      return await fetchFacilityGeoContext(firstFacility.id);
+      if (!activeFacility?.id) return null;
+      return await fetchFacilityGeoContext(activeFacility.id);
     },
-    enabled: !!firstFacility?.id,
+    enabled: !!activeFacility?.id,
   });
 
-  const mapCenter = extractCenter(firstFacility?.location);
+  const mapCenter = extractCenter(activeFacility?.location, [26.8467, 80.9462]);
 
-  // Fetch weather for the primary facility
+  // Fetch weather for the active facility
   useEffect(() => {
-    if (!firstFacility?.location) return;
-    const geo = extractCenter(firstFacility.location);
+    if (!activeFacility?.location) return;
+    const geo = extractCenter(activeFacility.location);
     const [lat, lng] = geo;
     fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lng}&current=temperature_2m,wind_speed_10m,wind_direction_10m,weather_code`)
       .then(res => res.json())
@@ -143,7 +147,7 @@ export default function DashboardPage() {
         }
       })
       .catch(() => {});
-  }, [firstFacility?.location]);
+  }, [activeFacility?.location]);
 
   const assetsForMap = geoContext?.assets || [];
 
@@ -255,8 +259,8 @@ export default function DashboardPage() {
               <span className="font-display text-sm font-semibold text-text-primary uppercase tracking-wider">Live Facility Telemetry</span>
             </div>
             <div className="flex items-center gap-2">
-              {firstFacility && (
-                <Link to={`/facilities/${firstFacility.id}`} className="bg-border hover:bg-border/80 text-text-primary px-3 py-1 rounded text-xs transition-colors">
+              {activeFacility && (
+                <Link to={`/facilities/${activeFacility.id}`} className="bg-border hover:bg-border/80 text-text-primary px-3 py-1 rounded text-xs transition-colors">
                   OPEN COMMAND GIS
                 </Link>
               )}

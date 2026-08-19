@@ -60,8 +60,8 @@ export default function EmergencyResponsePage() {
 
     setLogs([
       { time: "00:00", msg: `CRITICAL ALERT: Emergency protocol initiated for ${scenario.assets?.name} Incident.`, category: "alert" },
-      { time: "00:02", msg: `Consequence contours calculated: Jet Fire hazard zone mapped at ${formatNumber(hazardZones?.[0]?.distance_m || 250, 0)}m.`, category: "warning" },
-      { time: "00:05", msg: "Refinery sirens activated. Evacuation dispatch alerted.", category: "info" },
+      { time: "00:02", msg: `Consequence contours calculated: Incident hazard zone mapped at ${formatNumber(hazardZones?.[0]?.distance_m || 250, 0)}m.`, category: "warning" },
+      { time: "00:05", msg: "Facility emergency sirens activated. Evacuation dispatch alerted.", category: "info" },
     ]);
 
     const timer = setInterval(() => {

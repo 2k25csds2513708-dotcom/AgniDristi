@@ -23,6 +23,7 @@ interface WizardState {
   };
   setField: (key: string, value: any) => void;
   setWeatherField: (key: string, value: any) => void;
+  loadPreset: (preset: Partial<WizardState>) => void;
   resetWizard: () => void;
 }
 
@@ -62,6 +63,12 @@ export const useScenarioWizardStore = create<WizardState>((set) => ({
         weather: { ...state.weather, [key]: value },
       };
     }),
+  loadPreset: (preset) =>
+    set((state) => ({
+      ...state,
+      ...preset,
+      weather: preset.weather ? { ...state.weather, ...preset.weather } : state.weather,
+    })),
   resetWizard: () =>
     set({
       facilityId: "",

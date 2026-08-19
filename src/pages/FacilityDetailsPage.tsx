@@ -161,7 +161,7 @@ export default function FacilityDetailsPage() {
               <span className="text-[10px] text-text-secondary uppercase tracking-wider font-mono mb-2 block">Response Dispatch Contacts</span>
               <div className="space-y-3">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-text-secondary">Refinery Control Room</span>
+                  <span className="text-text-secondary">Main Plant Control Room</span>
                   <span className="font-mono text-accent font-semibold">+91 22 555-0199</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">

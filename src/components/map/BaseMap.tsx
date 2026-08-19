@@ -1,5 +1,5 @@
-import React, { useMemo } from "react";
-import { MapContainer, TileLayer, GeoJSON, Marker, Popup, Polyline } from "react-leaflet";
+import React, { useMemo, useEffect } from "react";
+import { MapContainer, TileLayer, GeoJSON, Marker, Popup, Polyline, useMap } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { safeParseLocation } from "../../lib/geoparse";
@@ -14,6 +14,16 @@ interface BaseMapProps {
   accessRoutes?: any[];
   assetConnections?: any[];
   children?: React.ReactNode;
+}
+
+function MapRecenter({ center, zoom }: { center: [number, number]; zoom?: number }) {
+  const map = useMap();
+  useEffect(() => {
+    if (center && center[0] && center[1]) {
+      map.setView(center, zoom ?? map.getZoom(), { animate: true });
+    }
+  }, [center, zoom, map]);
+  return null;
 }
 
 // Custom DivIcons to avoid Vite Leaflet image loading issue
@@ -96,6 +106,7 @@ export function BaseMap({
 
   return (
     <MapContainer center={center} zoom={zoom} className="h-full w-full bg-base" zoomControl={false}>
+      <MapRecenter center={center} zoom={zoom} />
       <TileLayer
         url={tileUrl}
         attribution={import.meta.env.VITE_MAP_TILE_ATTRIBUTION || '&copy; <a href="https://carto.com/">CARTO</a>'}

@@ -302,7 +302,7 @@ export async function explainSimulationClientSide(
 
   // Build structured explanation
   let answer = `### Scenario Analysis: ${sc?.name || "Hazard Scenario"}\n\n`;
-  answer += `**Facility:** ${facilityName ?? "Northfield Complex"}\n`;
+  answer += `**Facility:** ${facilityName ?? "Industrial Facility"}\n`;
   answer += `**Asset:** ${assetInfo?.name ?? "Target Asset"} (${assetInfo?.asset_type?.replace(/_/g, " ") ?? "Vessel"})\n`;
   answer += `**Scenario Type:** ${sc?.scenario_type?.replace(/_/g, " ").toUpperCase()}\n`;
   answer += `**Material:** ${sc?.material} — **Inventory:** ${Number(sc?.inventory_kg || 0).toLocaleString()} kg\n\n`;
